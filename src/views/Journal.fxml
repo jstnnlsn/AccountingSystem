@@ -1,0 +1,31 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import javafx.scene.control.*?>
+<?import javafx.scene.layout.*?>
+<?import javafx.geometry.Insets?>
+
+<VBox xmlns:fx="http://javafx.com/fxml"
+      fx:controller="controllers.JournalController"
+      spacing="10">
+
+    <padding>
+        <Insets top="10" right="10" bottom="10" left="10"/>
+    </padding>
+
+    <Label text="General Journal"
+           style="-fx-font-size: 20px; -fx-font-weight: bold;" />
+
+    <TableView fx:id="tblJournal" prefHeight="500">
+
+        <columns>
+            <TableColumn fx:id="colDate" text="Date" prefWidth="100"/>
+            <TableColumn fx:id="colDescription" text="Description" prefWidth="150"/>
+            <TableColumn fx:id="colDebitAccount" text="Debit Account" prefWidth="150"/>
+            <TableColumn fx:id="colDebitAmount" text="Debit Amount" prefWidth="120"/>
+            <TableColumn fx:id="colCreditAccount" text="Credit Account" prefWidth="150"/>
+            <TableColumn fx:id="colCreditAmount" text="Credit Amount" prefWidth="120"/>
+        </columns>
+
+    </TableView>
+
+</VBox>

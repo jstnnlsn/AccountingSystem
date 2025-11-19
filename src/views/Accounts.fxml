@@ -1,0 +1,36 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import javafx.scene.control.*?>
+<?import javafx.scene.layout.*?>
+<?import javafx.geometry.Insets?>
+
+<VBox spacing="10"
+      xmlns:fx="http://javafx.com/fxml"
+      fx:controller="controllers.AccountsController">
+
+    <padding>
+        <Insets top="15" right="15" bottom="15" left="15"/>
+    </padding>
+
+    <Label text="Accounts"
+           style="-fx-font-size: 20px; -fx-font-weight: bold;" />
+
+    <Label text="Chart of accounts with current balances"
+           style="-fx-font-size: 14px;"/>
+
+    <TableView fx:id="tblAccounts" prefHeight="600">
+
+        <columns>
+
+            <TableColumn fx:id="colName" text="Account" prefWidth="300"/>
+
+            <TableColumn fx:id="colType" text="Type" prefWidth="150"/>
+
+            <TableColumn fx:id="colBalance" text="Balance"
+                         prefWidth="150" />
+
+        </columns>
+
+    </TableView>
+
+</VBox>

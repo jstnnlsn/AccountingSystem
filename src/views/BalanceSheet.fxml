@@ -1,0 +1,56 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import javafx.scene.layout.*?>
+<?import javafx.scene.control.*?>
+<?import javafx.geometry.Insets?>
+
+<VBox spacing="15"
+      xmlns:fx="http://javafx.com/fxml"
+      fx:controller="controllers.BalanceSheetController">
+
+    <padding>
+        <Insets top="20" right="20" bottom="20" left="20"/>
+    </padding>
+
+    <Label text="Balance Sheet"
+           style="-fx-font-size: 20px; -fx-font-weight: bold;" />
+
+    <HBox spacing="20">
+
+        <!-- ASSETS TABLE -->
+        <VBox spacing="10">
+            <Label text="Assets" style="-fx-font-size: 16px; -fx-font-weight: bold;"/>
+
+            <TableView fx:id="tblAssets" prefHeight="500">
+                <columns>
+                    <TableColumn fx:id="colAssetName" text="Asset" prefWidth="200"/>
+                    <TableColumn fx:id="colAssetAmount" text="Amount" prefWidth="120"/>
+                </columns>
+            </TableView>
+
+            <Label fx:id="lblTotalAssets" text="Total Assets: 0.00"
+                   style="-fx-font-weight: bold; -fx-font-size: 14px;"/>
+        </VBox>
+
+        <!-- LIABILITIES & EQUITY TABLE -->
+        <VBox spacing="10">
+            <Label text="Liabilities and Equity"
+                   style="-fx-font-size: 16px; -fx-font-weight: bold;"/>
+
+            <TableView fx:id="tblLiabEquity" prefHeight="500">
+                <columns>
+                    <TableColumn fx:id="colLEName" text="Liabilities and Equity" prefWidth="200"/>
+                    <TableColumn fx:id="colLEAmount" text="Amount" prefWidth="120"/>
+                </columns>
+            </TableView>
+
+            <Label fx:id="lblTotalLE" text="Total Liabilities and Equity: 0.00"
+                   style="-fx-font-weight: bold; -fx-font-size: 14px;"/>
+        </VBox>
+
+    </HBox>
+
+    <Button text="Print" style="-fx-background-color: #ffc000;"
+            onAction="#printReport" alignment="CENTER_RIGHT"/>
+
+</VBox>

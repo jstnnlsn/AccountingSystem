@@ -1,0 +1,45 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import javafx.scene.control.*?>
+<?import javafx.scene.layout.*?>
+<?import javafx.geometry.Insets?>
+
+<VBox spacing="15" xmlns:fx="http://javafx.com/fxml"
+      fx:controller="controllers.NewTransactionController">
+
+    <padding>
+        <Insets top="20" right="20" bottom="20" left="20"/>
+    </padding>
+
+
+    <Label text="Add a new transaction"
+           style="-fx-font-size: 20px; -fx-font-weight: bold;" />
+
+    <GridPane vgap="10" hgap="10">
+
+        <Label text="Date (YYYY-MM-DD):" GridPane.rowIndex="0" />
+        <DatePicker fx:id="dateField" GridPane.rowIndex="0" GridPane.columnIndex="1"/>
+
+        <Label text="Description:" GridPane.rowIndex="1" />
+        <TextField fx:id="txtDescription" GridPane.rowIndex="1" GridPane.columnIndex="1"/>
+
+        <Label text="Debit Account:" GridPane.rowIndex="2" />
+        <ComboBox fx:id="cmbDebit" GridPane.rowIndex="2" GridPane.columnIndex="1"/>
+
+        <Label text="Credit Account:" GridPane.rowIndex="3" />
+        <ComboBox fx:id="cmbCredit" GridPane.rowIndex="3" GridPane.columnIndex="1"/>
+
+        <Label text="Amount:" GridPane.rowIndex="4" />
+        <TextField fx:id="txtAmount" GridPane.rowIndex="4" GridPane.columnIndex="1"/>
+
+    </GridPane>
+
+    <HBox spacing="15">
+        <Button text="Add Transaction" fx:id="btnAdd" onAction="#addTransaction"
+                style="-fx-background-color: #92d050; -fx-text-fill: black;"/>
+
+        <Button text="Clear" onAction="#clearFields"
+                style="-fx-background-color: #ff6666; -fx-text-fill: white;"/>
+    </HBox>
+
+</VBox>

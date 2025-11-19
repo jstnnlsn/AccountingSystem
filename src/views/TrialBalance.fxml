@@ -1,0 +1,32 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import javafx.scene.control.*?>
+<?import javafx.scene.layout.*?>
+<?import javafx.geometry.Insets?>
+
+<VBox spacing="15"
+      xmlns:fx="http://javafx.com/fxml"
+      fx:controller="controllers.TrialBalanceController">
+
+    <padding>
+        <Insets top="20" right="20" bottom="20" left="20"/>
+    </padding>
+
+    <Label text="Trial Balance"
+           style="-fx-font-size: 22px; -fx-font-weight: bold;" />
+
+    <TableView fx:id="tblTrialBalance" prefHeight="500">
+
+        <columns>
+            <TableColumn fx:id="colAccount" text="Account" prefWidth="250"/>
+            <TableColumn fx:id="colDebit" text="Debit" prefWidth="150"/>
+            <TableColumn fx:id="colCredit" text="Credit" prefWidth="150"/>
+        </columns>
+
+    </TableView>
+
+    <Label fx:id="lblTotals"
+           text="Total Debit: 0.00     Total Credit: 0.00"
+           style="-fx-font-size: 16px; -fx-font-weight: bold;" />
+
+</VBox>

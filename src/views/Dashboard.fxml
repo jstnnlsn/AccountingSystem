@@ -1,0 +1,48 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import javafx.scene.control.*?>
+<?import javafx.scene.layout.*?>
+
+<BorderPane xmlns:fx="http://javafx.com/fxml"
+            fx:controller="controllers.DashboardController">
+
+    <top>
+        <TabPane fx:id="tabs" tabClosingPolicy="UNAVAILABLE">
+
+            <tabs>
+
+                <Tab text="New Transaction">
+                    <fx:include source="NewTransaction.fxml" />
+                </Tab>
+
+                <Tab text="Accounts">
+                    <fx:include source="Accounts.fxml" />
+                </Tab>
+
+                <Tab text="Balance Sheet">
+                    <fx:include source="BalanceSheet.fxml" />
+                </Tab>
+                
+                <Tab text="Ledger">
+    				<content>
+        				<fx:include source="Ledger.fxml"/>
+    				</content>
+				</Tab>
+				
+				<Tab text="Journal">
+    				<content>
+        				<fx:include source="Journal.fxml"/>
+    				</content>
+				</Tab>
+				
+				<Tab text="Trial Balance">
+    				<content>
+        				<fx:include source="TrialBalance.fxml"/>
+    				</content>
+				</Tab>
+				
+            </tabs>
+        </TabPane>
+    </top>
+
+</BorderPane>
