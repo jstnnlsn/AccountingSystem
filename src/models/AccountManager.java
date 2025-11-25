@@ -1,7 +1,12 @@
 package models;
 
 import javafx.collections.FXCollections;
+import javafx.scene.control.ListCell;
+import javafx.scene.control.ListView;
+import javafx.util.Callback;
 import javafx.collections.ObservableList;
+import javafx.util.StringConverter;
+
 
 public class AccountManager {
 
@@ -67,5 +72,31 @@ public class AccountManager {
         return newAcc;
     }
     
+    public static StringConverter<Account> getStringConverter() {
+        return new StringConverter<>() {
+            @Override
+            public String toString(Account a) {
+                return a != null ? a.getName() : "";
+            }
+
+            @Override
+            public Account fromString(String name) {
+                return getAllAccounts().stream()
+                        .filter(a -> a.getName().equalsIgnoreCase(name))
+                        .findFirst()
+                        .orElse(null);
+            }
+        };
+    }
+
+    public static Callback<ListView<Account>, ListCell<Account>> getAccountCellFactory() {
+        return lv -> new ListCell<>() {
+            @Override
+            protected void updateItem(Account a, boolean empty) {
+                super.updateItem(a, empty);
+                setText(empty || a == null ? "" : a.getName());
+            }
+        };
+    }
 
 }

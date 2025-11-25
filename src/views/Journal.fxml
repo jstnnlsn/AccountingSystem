@@ -3,6 +3,7 @@
 <?import javafx.scene.control.*?>
 <?import javafx.scene.layout.*?>
 <?import javafx.geometry.Insets?>
+<?import javafx.scene.control.cell.*?>
 
 <VBox xmlns:fx="http://javafx.com/fxml"
       fx:controller="controllers.JournalController"
@@ -24,6 +25,21 @@
             <TableColumn fx:id="colDebitAmount" text="Debit Amount" prefWidth="120"/>
             <TableColumn fx:id="colCreditAccount" text="Credit Account" prefWidth="150"/>
             <TableColumn fx:id="colCreditAmount" text="Credit Amount" prefWidth="120"/>
+
+            <!-- NEW: Edit Button -->
+            <TableColumn fx:id="colEdit" text="Edit" prefWidth="80">
+                <cellFactory>
+                    <PropertyValueFactory property=""/>
+                </cellFactory>
+            </TableColumn>
+
+            <!-- NEW: Delete Button -->
+            <TableColumn fx:id="colDelete" text="Delete" prefWidth="80">
+                <cellFactory>
+                    <PropertyValueFactory property=""/>
+                </cellFactory>
+            </TableColumn>
+
         </columns>
 
     </TableView>
